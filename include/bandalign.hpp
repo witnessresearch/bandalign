@@ -756,9 +756,9 @@ inline AlignResult align_banded(std::string_view query, std::string_view target,
 #endif
     }
     if (detail::handle_trivial(query, target, band_width, params, with_traceback, "AVX512", triv)) return triv;
+#if defined(__AVX512BW__) && defined(__AVX512VL__)
     const bool use_u8  = detail::can_use_u8(band_width, params);
     const bool use_i16 = !use_u8 && detail::can_use_i16(band_width, params);
-#if defined(__AVX512BW__) && defined(__AVX512VL__)
     if (backend == Backend::AVX512) {
         if (use_u8)  return with_traceback ? detail::align_avx512_u8<true>(query, target, band_width, params) : detail::align_avx512_u8<false>(query, target, band_width, params);
         if (use_i16) return with_traceback ? detail::align_avx512_i16<true>(query, target, band_width, params) : detail::align_avx512_i16<false>(query, target, band_width, params);
